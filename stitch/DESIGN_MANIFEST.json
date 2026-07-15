@@ -1,0 +1,11 @@
+[
+  {
+    "screenId": "d4ece51490b94df6902106a80bc081af",
+    "title": "Queue Console - Queue Console",
+    "htmlFile": "d4ece51490b94df6902106a80bc081af.html",
+    "deviceType": "DESKTOP",
+    "surfaceIds": [
+      "SURF_QUEUE_CONSOLE"
+    ]
+  }
+]

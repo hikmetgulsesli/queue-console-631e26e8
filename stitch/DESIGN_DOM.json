@@ -1,0 +1,583 @@
+{
+  "generatedAt": "2026-07-15T13:41:01.846Z",
+  "screenCount": 1,
+  "screens": {
+    "d4ece51490b94df6902106a80bc081af": {
+      "screenId": "d4ece51490b94df6902106a80bc081af",
+      "materialSymbolsRequired": true,
+      "sections": [
+        {
+          "tag": "header",
+          "layout": "absolute",
+          "classes": [
+            "fixed",
+            "top-0",
+            "w-full",
+            "z-50",
+            "border-b",
+            "border-outline-variant",
+            "dark:border-outline",
+            "bg-surface-container-lowest",
+            "dark:bg-surface-container-low",
+            "text-primary"
+          ],
+          "childCount": 6
+        },
+        {
+          "tag": "nav",
+          "layout": "flex-col",
+          "classes": [
+            "hidden",
+            "md:flex",
+            "flex-col",
+            "py-container-margin",
+            "px-stack-gap",
+            "h-full",
+            "fixed",
+            "left-0",
+            "top-0",
+            "h-full"
+          ],
+          "childCount": 7
+        },
+        {
+          "tag": "main",
+          "layout": "flex-row",
+          "classes": [
+            "flex-1",
+            "mt-14",
+            "md:ml-64",
+            "p-container-margin",
+            "overflow-y-auto",
+            "bg-background"
+          ],
+          "childCount": 48
+        }
+      ],
+      "buttons": [
+        {
+          "kind": "button",
+          "label": "menu",
+          "classes": [
+            "md:hidden",
+            "p-2",
+            "text-on-surface",
+            "hover:bg-surface-container",
+            "rounded-full",
+            "transition-colors"
+          ],
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "classes": [
+            "p-2",
+            "text-on-surface-variant",
+            "hover:bg-surface-container",
+            "dark:hover:bg-surface-container-high",
+            "transition-colors",
+            "rounded-full",
+            "cursor-pointer",
+            "active:opacity-80"
+          ],
+          "icon": "notifications",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/notifications",
+          "expectedRoute": "/notifications",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "classes": [
+            "p-2",
+            "text-on-surface-variant",
+            "hover:bg-surface-container",
+            "dark:hover:bg-surface-container-high",
+            "transition-colors",
+            "rounded-full",
+            "cursor-pointer",
+            "active:opacity-80"
+          ],
+          "icon": "settings",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/settings",
+          "expectedRoute": "/settings",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "classes": [
+            "p-2",
+            "text-on-surface-variant",
+            "hover:bg-surface-container",
+            "dark:hover:bg-surface-container-high",
+            "transition-colors",
+            "rounded-full",
+            "cursor-pointer",
+            "active:opacity-80"
+          ],
+          "icon": "help",
+          "action": "navigate",
+          "expectedBehavior": "navigate:/help",
+          "expectedRoute": "/help",
+          "routeInferred": true
+        },
+        {
+          "kind": "button",
+          "label": "Triage Selected Ticket",
+          "classes": [
+            "bg-[#0F172A]",
+            "text-white",
+            "font-body-md",
+            "text-body-md",
+            "font-semibold",
+            "px-4",
+            "py-2",
+            "rounded-lg",
+            "hover:bg-primary-container",
+            "transition-colors",
+            "shadow-sm",
+            "flex",
+            "items-center",
+            "gap-2",
+            "cursor-pointer",
+            "active:opacity-80"
+          ],
+          "icon": "rule",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "chevron_left",
+          "classes": [
+            "p-1",
+            "rounded",
+            "hover:bg-surface-container",
+            "disabled:opacity-50"
+          ],
+          "icon": "chevron_left",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "chevron_right",
+          "classes": [
+            "p-1",
+            "rounded",
+            "hover:bg-surface-container"
+          ],
+          "icon": "chevron_right",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "admin_panel_settings",
+          "classes": [],
+          "icon": "admin_panel_settings",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Admin Ops",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "v2.4.0-stable",
+          "classes": [],
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        }
+      ],
+      "inputs": [
+        {
+          "kind": "input",
+          "type": "text",
+          "label": "Search queues...",
+          "placeholder": "Search queues...",
+          "name": "",
+          "classes": [
+            "bg-transparent",
+            "border-none",
+            "text-body-sm",
+            "font-body-sm",
+            "text-on-surface",
+            "focus:outline-none",
+            "focus:ring-0",
+            "w-48"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "type": "checkbox",
+          "label": "checkbox",
+          "placeholder": "",
+          "name": "",
+          "classes": [
+            "w-4",
+            "h-4",
+            "rounded",
+            "border-outline-variant",
+            "text-secondary",
+            "focus:ring-secondary",
+            "cursor-pointer"
+          ],
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "navLinks": [
+        {
+          "kind": "link",
+          "label": "dashboard",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "dashboard",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Active Queues",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined",
+            "icon-fill"
+          ],
+          "icon": "queue_play_next",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Ticket Triage",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "assignment_ind",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Team",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "analytics",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "System Logs",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "terminal",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Support",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "contact_support",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Sign Out",
+          "href": "#",
+          "classes": [
+            "material-symbols-outlined"
+          ],
+          "icon": "logout",
+          "action": "navigate",
+          "expectedBehavior": "navigate:#"
+        }
+      ],
+      "cards": [],
+      "icons": [
+        "menu",
+        "search",
+        "notifications",
+        "settings",
+        "help",
+        "admin_panel_settings",
+        "dashboard",
+        "queue_play_next",
+        "assignment_ind",
+        "analytics",
+        "terminal",
+        "contact_support",
+        "logout",
+        "rule",
+        "error",
+        "pending",
+        "play_arrow",
+        "chevron_left",
+        "chevron_right"
+      ],
+      "images": [
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCeis5L3PfQRbQjUjpGYsz1q9TGVu__hDxcezmT6NmurNGkC19iNA9o52jYZEi372Lp0y4BUdfl90mzrP-cr0ubb_Qq2pW-XwCDVW0CsDPbERMcNRCucqW-CBsU0X610g43H8DpPKPldpx2KLmDu8",
+          "alt": "User Profile"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCS3ImoZ0dSJ_fjl84P8syEFHdwej8LtwGq5ncY5aOdrSaAskyKABYA3wLGfyHU9r6aIaJCHfdQJ0sGDgxa7qwQsnCavExA5OQ4gL2HYPrsW1kMnw4jfinR99OhwpE986SizetMqk_8REwKsb72YD",
+          "alt": "Assignee"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuCXfnrgBz0DWaKPyEDhLLa1udKtChpuOYRgaTGdj0-_KAeiFnD7KropaqYO_aQEsjI6NouS6jmRPmY6C3UZG1Ps91R3xq1nJtfZP__AVWpQM1Ae0-zZaz48NzjoxjvF5Eb1_KwZvzheSXHizcuajU",
+          "alt": "Assignee"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/aida-public/AB6AXuAH_GMy41Mi9pOzvNp4f0-m3DVYhWLqsAChj8tZUAKpnBS6OHQDT28FyNt-EPvxFDBJjNZk_3KgfkZTvTBq6BxRdkl6EAcNusCy0GPDpNGmIze0KaHG7TkecdEF1IiLC-31lYLWRggzrNKtCNrdIz",
+          "alt": "Assignee"
+        }
+      ],
+      "cssVars": {},
+      "colorPalette": {},
+      "fonts": [
+        "Material Symbols Outlined",
+        "IBM Plex Sans",
+        "JetBrains Mono"
+      ],
+      "layoutHints": {
+        "flexDirection": "col",
+        "gap": "4"
+      },
+      "behaviorContract": [
+        {
+          "kind": "link",
+          "label": "dashboard",
+          "icon": "dashboard",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Active Queues",
+          "icon": "queue_play_next",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Ticket Triage",
+          "icon": "assignment_ind",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Team",
+          "icon": "analytics",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "System Logs",
+          "icon": "terminal",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Support",
+          "icon": "contact_support",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "link",
+          "label": "Sign Out",
+          "icon": "logout",
+          "route": "#",
+          "expectedBehavior": "navigate:#"
+        },
+        {
+          "kind": "button",
+          "label": "menu",
+          "icon": "menu",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "notifications",
+          "icon": "notifications",
+          "action": "navigate",
+          "route": "/notifications",
+          "expectedBehavior": "navigate:/notifications"
+        },
+        {
+          "kind": "button",
+          "label": "settings",
+          "icon": "settings",
+          "action": "navigate",
+          "route": "/settings",
+          "expectedBehavior": "navigate:/settings"
+        },
+        {
+          "kind": "button",
+          "label": "help",
+          "icon": "help",
+          "action": "navigate",
+          "route": "/help",
+          "expectedBehavior": "navigate:/help"
+        },
+        {
+          "kind": "button",
+          "label": "Triage Selected Ticket",
+          "icon": "rule",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "chevron_left",
+          "icon": "chevron_left",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "chevron_right",
+          "icon": "chevron_right",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "admin_panel_settings",
+          "icon": "admin_panel_settings",
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "Admin Ops",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "button",
+          "label": "v2.4.0-stable",
+          "icon": null,
+          "action": "click-action",
+          "expectedBehavior": "produce visible DOM/state/URL feedback; never empty onClick"
+        },
+        {
+          "kind": "input",
+          "label": "Search queues...",
+          "type": "text",
+          "placeholder": "Search queues...",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        },
+        {
+          "kind": "input",
+          "label": "checkbox",
+          "type": "checkbox",
+          "placeholder": "",
+          "expectedBehavior": "controlled value with onChange; validation if required by PRD"
+        }
+      ],
+      "tabBar": [
+        {
+          "kind": "button",
+          "label": "admin_panel_settings",
+          "icon": "admin_panel_settings",
+          "active": true
+        },
+        {
+          "kind": "button",
+          "label": "Admin Ops",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "button",
+          "label": "v2.4.0-stable",
+          "icon": null,
+          "active": false
+        },
+        {
+          "kind": "link",
+          "label": "dashboard",
+          "icon": "dashboard",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Active Queues",
+          "icon": "queue_play_next",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Ticket Triage",
+          "icon": "assignment_ind",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Team",
+          "icon": "analytics",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "System Logs",
+          "icon": "terminal",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Support",
+          "icon": "contact_support",
+          "route": "#",
+          "active": true
+        },
+        {
+          "kind": "link",
+          "label": "Sign Out",
+          "icon": "logout",
+          "route": "#",
+          "active": true
+        }
+      ],
+      "title": "Queue Console"
+    }
+  }
+}

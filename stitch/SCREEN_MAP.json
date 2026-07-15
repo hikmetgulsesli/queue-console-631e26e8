@@ -1,0 +1,11 @@
+[
+  {
+    "screenId": "d4ece51490b94df6902106a80bc081af",
+    "name": "Queue Console - Queue Console",
+    "type": "app-screen",
+    "description": "Queue Console ProductSpec surface",
+    "surfaceIds": [
+      "SURF_QUEUE_CONSOLE"
+    ]
+  }
+]

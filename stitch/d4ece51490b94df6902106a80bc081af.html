@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Queue Console</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-secondary-fixed-variant": "#004395",
+                    "tertiary-container": "#0b1c30",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container": "#eceef0",
+                    "primary-container": "#131b2e",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "primary": "#000000",
+                    "primary-fixed": "#dae2fd",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#2170e4",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-surface-variant": "#45464d",
+                    "on-primary-container": "#7c839b",
+                    "secondary": "#0058be",
+                    "on-tertiary-container": "#75859d",
+                    "on-primary-fixed": "#131b2e",
+                    "outline": "#76777d",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#bec6e0",
+                    "background": "#f7f9fb",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-tint": "#565e74",
+                    "tertiary": "#000000",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#fefcff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-secondary-fixed": "#001a42",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "inverse-surface": "#2d3133",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "surface-dim": "#d8dadc",
+                    "on-background": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-gap": "8px",
+                    "gutter": "16px",
+                    "container-margin": "24px",
+                    "cell-padding-x": "12px",
+                    "cell-padding-y": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "IBM Plex Sans"
+                    ],
+                    "label-caps": [
+                            "IBM Plex Sans"
+                    ],
+                    "data-mono": [
+                            "JetBrains Mono"
+                    ],
+                    "body-md": [
+                            "IBM Plex Sans"
+                    ],
+                    "headline-md": [
+                            "IBM Plex Sans"
+                    ],
+                    "body-sm": [
+                            "IBM Plex Sans"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "30px",
+                            {
+                                    "lineHeight": "38px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "data-mono": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "13px",
+                            {
+                                    "lineHeight": "18px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen overflow-hidden flex flex-col md:flex-row">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim font-body-md text-body-md flex justify-between items-center px-gutter h-14 w-full md:pl-[17rem]">
+<div class="flex items-center gap-gutter">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden p-2 text-on-surface hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed">Queue Console</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-size: 18px;">search</span>
+<input class="bg-transparent border-none text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-0 w-48" placeholder="Search queues..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a system administrator in a brightly lit, modern office space. The lighting is crisp and the background is slightly blurred." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeis5L3PfQRbQjUjpGYsz1q9TGVu__hDxcezmT6NmurNGkC19iNA9o52jYZEi372Lp0y4BUdfl90mzrP-cr0ubb_Qq2pW-XwCDVW0CsDPbERMcNRCucqW-CBsU0X610g43H8DpPKPldpx2KLmDu8a618-BFjiMKmWi62ZNbCrQk8__kVbkCRNUy0ibr92QVZRUxTDFQuyL5mQ3XtOji81EGUG5X2RGmXsTj_rKucJZjIu7z4sy-5fW-EafA_YOjCpV-h1iolsjhBEb"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col py-container-margin px-stack-gap h-full fixed left-0 top-0 h-full w-64 border-r border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-high text-on-surface dark:text-on-surface font-label-caps text-label-caps transition-all duration-150 ease-in-out z-40 pt-20">
+<div class="flex items-center gap-3 px-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined icon-fill">admin_panel_settings</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface">Admin Ops</div>
+<div class="text-on-surface-variant font-data-mono text-data-mono text-[10px]">v2.4.0-stable</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-on-secondary-fixed transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined icon-fill" data-icon="queue_play_next">queue_play_next</span>
+<span>Active Queues</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span>Ticket Triage</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Team Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span>System Logs</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-tertiary-container hover:bg-surface-container-highest dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 mt-14 md:ml-64 p-container-margin overflow-y-auto bg-background" data-surface-id="SURF_QUEUE_CONSOLE">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-6">
+<div>
+<h1 class="font-headline-md text-headline-md font-semibold text-on-surface mb-1">Active Ticket Queue</h1>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Review and triage incoming support requests.</p>
+</div>
+<div class="flex items-center gap-4">
+<!-- Status Elements (Hidden/Empty as per requirement, but present) -->
+<div aria-label="Queue triaged" class="hidden" role="status"></div>
+<div aria-label="Triage status" class="text-sm font-data-mono text-secondary-container bg-surface-container px-2 py-1 rounded" role="status">Ready</div>
+<button class="bg-[#0F172A] text-white font-body-md text-body-md font-semibold px-4 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm flex items-center gap-2 cursor-pointer active:opacity-80" data-action="ACT_TRIAGE_SELECTED_TICKET">
+<span class="material-symbols-outlined text-[18px]">rule</span>
+                    Triage Selected Ticket
+                </button>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header -->
+<div class="grid grid-cols-[48px_1fr_120px_150px_100px_80px] gap-4 bg-surface-container-low px-cell-padding-x py-cell-padding-y border-b border-outline-variant font-label-caps text-label-caps text-on-surface-variant uppercase items-center">
+<div class="flex justify-center">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<div>Ticket Details</div>
+<div>Status</div>
+<div>Assignee</div>
+<div>Priority</div>
+<div class="text-right">Time</div>
+</div>
+<!-- Table Body -->
+<div class="flex-1 overflow-y-auto">
+<!-- Row 1 -->
+<div class="grid grid-cols-[48px_1fr_120px_150px_100px_80px] gap-4 px-cell-padding-x py-3 border-b border-surface-container hover:bg-surface-container transition-colors items-center group">
+<div class="flex justify-center">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">Database connection timeout on production cluster</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant truncate text-[11px] mt-0.5">TKT-8992 • Source: Automated Alert</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">error</span> Open
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Assignee" class="w-full h-full object-cover" data-alt="A small avatar showing a female engineer with glasses in a bright office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS3ImoZ0dSJ_fjl84P8syEFHdwej8LtwGq5ncY5aOdrSaAskyKABYA3wLGfyHU9r6aIaJCHfdQJ0sGDgxa7qwQsnCavExA5OQ4gL2HYPrsW1kMnw4jfinR99OhwpE986SizetMqk_8REwKsb72YDuHndF0KgSJFiWinlw5X9B4T7rnw__7qw44lRmYd0HU_3ABqpPkbcLyACiUubxQS7tOGKgwMGzPr5uKRg-nM3KsMplW0uF2aXdWcLzCAG_Jp0fJSBB7KIjeOLKt"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Unassigned</span>
+</div>
+<div>
+<span class="font-body-sm text-error font-semibold">P1 - Critical</span>
+</div>
+<div class="text-right font-data-mono text-data-mono text-on-surface-variant text-[11px]">
+                        2m ago
+                    </div>
+</div>
+<!-- Row 2 (Selected/Focused State) -->
+<div class="grid grid-cols-[48px_1fr_120px_150px_100px_80px] gap-4 px-cell-padding-x py-3 border-b border-surface-container bg-surface-container-high transition-colors items-center group shadow-[inset_3px_0_0_0_#2170e4]">
+<div class="flex justify-center">
+<input checked="" class="w-4 h-4 rounded border-secondary bg-secondary text-secondary focus:ring-secondary cursor-pointer" data-action-input="ACT_TRIAGE_SELECTED_TICKET.TicketId" type="checkbox"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">User cannot authenticate via SSO</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant truncate text-[11px] mt-0.5">TKT-8991 • Source: User Portal</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">pending</span> Pending
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Assignee" class="w-full h-full object-cover" data-alt="A small avatar showing a male administrator looking at a screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXfnrgBz0DWaKPyEDhLLa1udKtChpuOYRgaTGdj0-_KAeiFnD7KropaqYO_aQEsjI6NouS6jmRPmY6C3UZG1Ps91R3xq1nJtfZP__AVWpQM1Ae0-zZaz48NzjoxjvF5Eb1_KwZvzheSXHizcuajU_o1TW7RnGUoDHq4cJbluDbDDlVfV3tbWB8KiaSWVaET-ZbEK-IT_QGtRMTxYDvizyQCYOzttoaSTYTFV8OfqJKWuqnNXRzbhsRie47_hW_6qCj5TqGoWq9VCfP"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Alex Chen</span>
+</div>
+<div>
+<span class="font-body-sm text-on-surface font-medium">P2 - High</span>
+</div>
+<div class="text-right font-data-mono text-data-mono text-on-surface-variant text-[11px]">
+                        15m ago
+                    </div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-[48px_1fr_120px_150px_100px_80px] gap-4 px-cell-padding-x py-3 border-b border-surface-container hover:bg-surface-container transition-colors items-center group">
+<div class="flex justify-center">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">Request for new API key provisioning</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant truncate text-[11px] mt-0.5">TKT-8990 • Source: Internal Slack</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">play_arrow</span> In Progress
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant flex items-center justify-center text-on-surface-variant font-label-caps text-[10px]">
+                            JD
+                        </div>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Jane Doe</span>
+</div>
+<div>
+<span class="font-body-sm text-on-surface-variant">P3 - Normal</span>
+</div>
+<div class="text-right font-data-mono text-data-mono text-on-surface-variant text-[11px]">
+                        1h ago
+                    </div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-[48px_1fr_120px_150px_100px_80px] gap-4 px-cell-padding-x py-3 border-b border-surface-container hover:bg-surface-container transition-colors items-center group">
+<div class="flex justify-center">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">UI misalignment on dashboard widget</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant truncate text-[11px] mt-0.5">TKT-8989 • Source: QA Report</span>
+</div>
+<div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">error</span> Open
+                        </span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="Assignee" class="w-full h-full object-cover" data-alt="A small avatar showing a female engineer with glasses in a bright office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH_GMy41Mi9pOzvNp4f0-m3DVYhWLqsAChj8tZUAKpnBS6OHQDT28FyNt-EPvxFDBJjNZk_3KgfkZTvTBq6BxRdkl6EAcNusCy0GPDpNGmIze0KaHG7TkecdEF1IiLC-31lYLWRggzrNKtCNrdIzHHfLThLvqwyI4H2dFoYN14eZDrDF4WwDxwYdrnbB-Obm6J7KsxeA9C4B5DnxCuvXI8Jx4h8yqUouJaM4ogT_c2mKWAuylGIeZyfTUVj5fa7nu0dVoDXnVCzqpd"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate">Unassigned</span>
+</div>
+<div>
+<span class="font-body-sm text-on-surface-variant">P4 - Low</span>
+</div>
+<div class="text-right font-data-mono text-data-mono text-on-surface-variant text-[11px]">
+                        3h ago
+                    </div>
+</div>
+</div>
+<!-- Table Footer (Pagination pseudo-element) -->
+<div class="bg-surface-container-low px-cell-padding-x py-2 border-t border-outline-variant flex justify-between items-center text-body-sm text-on-surface-variant">
+<span>Showing 1-4 of 124 tickets</span>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
